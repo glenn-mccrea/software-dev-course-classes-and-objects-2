@@ -12,13 +12,31 @@ public class BetterStudentManager {
 
     public void addStudent(String name, double grade) {
         // This method should add a new student to the list of students
+
+        Student student = new Student(name, grade);
+        students.add(student);
     }
 
     public void removeStudent(String name) {
         // This method should remove the student with the given name from the list of students
-    }
+        for(int i = students.size() -1; i >= 0; i--){
+            if (students.get(i).getName().equals(name)){
+                students.remove(i);
+            }
+            }
+        }
 
     public String getStudentList() {
+        StringBuilder results = new StringBuilder();
+        String newLine = System.lineSeparator();
+
+        for (Student student : students) {
+            results.append(student.name).append(" ").append(student.grade).append(newLine);
+        }
+        return results.toString();
+    }
+
+
         // This method should return a string with each student's name and grade
         // separated by a space, with each student separated by a newline character ('\n')
         // E.g.
@@ -29,6 +47,7 @@ public class BetterStudentManager {
         // looping through the list of students
         //
         // Replace the following line with your implementation
-        return null;
-    }
+
+
+
 }
