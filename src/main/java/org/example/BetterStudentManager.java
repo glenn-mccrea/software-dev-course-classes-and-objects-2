@@ -27,12 +27,14 @@ public class BetterStudentManager {
         }
 
     public String getStudentList() {
-        String results = "";
+        StringBuilder results = new StringBuilder();
         String newLine = System.lineSeparator();
 
-        for (Student student : students ){
-            results += "Student name: "+ student.name + " Grade: " + student.grade + newLine;
+        for (Student student : students) {
+            results.append(student.name).append(" ").append(student.grade).append(newLine);
         }
+        return results.toString();
+    }
 
 
         // This method should return a string with each student's name and grade
@@ -46,6 +48,6 @@ public class BetterStudentManager {
         //
         // Replace the following line with your implementation
 
-        return results;
-    }
+
+
 }
